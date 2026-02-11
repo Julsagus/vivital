@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Bienvenido a ViVital</h1>
+        <p>Gestiona tu salud de manera inteligente</p>
+        
+        <% if (!user) { %>
+        <div class="auth-options">
+            <div class="auth-card">
+                <i class="fas fa-user-plus"></i>
+                <h2>¿Eres nuevo?</h2>
+                <p>Regístrate y comienza a gestionar tu salud</p>
+                <a href="/registro" class="btn btn-primary">Registrarse</a>
+            </div>
+            <div class="auth-card">
+                <i class="fas fa-sign-in-alt"></i>
+                <h2>¿Ya tienes cuenta?</h2>
+                <p>Inicia sesión para acceder a tu panel</p>
+                <a href="/login" class="btn btn-secondary">Iniciar Sesión</a>
+            </div>
+        </div>
+        <% } else { %>
+        <div class="welcome-back">
+            <i class="fas fa-smile"></i>
+            <h2>¡Bienvenido de nuevo, <%= user.nombreCompleto %>!</h2>
+            <a href="/dashboard" class="btn btn-primary">Ir a mi Dashboard</a>
+        </div>
+        <% } %>
+    </div>
+</div>
+
+<div class="features-section">
+    <h2>¿Qué ofrecemos?</h2>
+    <div class="features-grid">
+        <div class="feature">
+            <i class="fas fa-pills"></i>
+            <h3>Registro de Medicamentos</h3>
+            <p>Controla tus tratamientos y recibe recordatorios</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Localización de Farmacias</h3>
+            <p>Encuentra medicamentos cerca de ti</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-credit-card"></i>
+            <h3>Créditos y Saldo</h3>
+            <p>Gestiona tus compras de forma segura</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-file-medical"></i>
+            <h3>Historial Médico</h3>
+            <p>Toda tu información en un solo lugar</p>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

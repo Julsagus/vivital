@@ -1,0 +1,139 @@
+<%- include('partials/header') %>
+
+<div class="register-container">
+    <div class="register-header">
+        <h1>Registro en ViVital</h1>
+        <p>Comienza a gestionar tu salud de manera inteligente</p>
+    </div>
+
+    <% if (error) { %>
+        <div class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <%= error %>
+        </div>
+    <% } %>
+
+    <form action="/registro" method="POST" class="register-form">
+        <div class="form-section">
+            <h2>Información Personal</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nombreCompleto">
+                        <i class="fas fa-user"></i>
+                        Nombre Completo *
+                    </label>
+                    <input type="text" id="nombreCompleto" name="nombreCompleto" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="documento">
+                        <i class="fas fa-id-card"></i>
+                        Documento de Identidad/Pasaporte *
+                    </label>
+                    <input type="text" id="documento" name="documento" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="direccion">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Dirección Completa *
+                    </label>
+                    <input type="text" id="direccion" name="direccion" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaNacimiento">
+                        <i class="fas fa-calendar"></i>
+                        Fecha de Nacimiento *
+                    </label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoSangre">
+                        <i class="fas fa-tint"></i>
+                        Tipo de Sangre *
+                    </label>
+                    <select id="tipoSangre" name="tipoSangre" required>
+                        <option value="">Seleccione...</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Información Médica</h2>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="patologias">
+                        <i class="fas fa-notes-medical"></i>
+                        Patologías o condiciones médicas
+                    </label>
+                    <textarea id="patologias" name="patologias" rows="3" placeholder="Ej: Hipertensión, Diabetes tipo 2, etc. (Opcional)"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Información de Contacto</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        Correo Electrónico *
+                    </label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">
+                        <i class="fas fa-phone"></i>
+                        Teléfono *
+                    </label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Credenciales de Acceso</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="usuario">
+                        <i class="fas fa-user-circle"></i>
+                        Nombre de Usuario *
+                    </label>
+                    <input type="text" id="usuario" name="usuario" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        Contraseña *
+                    </label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">
+                <i class="fas fa-user-plus"></i>
+                Completar Registro
+            </button>
+            <p class="form-footer">
+                ¿Ya tienes cuenta? <a href="/login">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </form>
+</div>
+
+<%- include('partials/footer') %>

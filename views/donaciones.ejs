@@ -1,0 +1,125 @@
+<%- include('partials/header') %>
+
+<div class="donations-container">
+    <div class="donations-hero">
+        <h1>Apoya a ViVital</h1>
+        <p>Tu donación nos ayuda a seguir desarrollando tecnología que mejora la salud de las personas</p>
+    </div>
+
+    <div class="donations-content">
+        <div class="donations-info">
+            <h2>¿Por qué donar?</h2>
+            <div class="reasons-grid">
+                <div class="reason">
+                    <i class="fas fa-heart"></i>
+                    <h3>Impacto Social</h3>
+                    <p>Ayudas a miles de pacientes a gestionar su salud de manera eficiente</p>
+                </div>
+                <div class="reason">
+                    <i class="fas fa-flask"></i>
+                    <h3>Innovación</h3>
+                    <p>Impulsas el desarrollo de nuevas tecnologías en salud</p>
+                </div>
+                <div class="reason">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Transparencia</h3>
+                    <p>100% de tu donación se destina al desarrollo de la plataforma</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="donation-form-container">
+            <h2>Realiza tu donación</h2>
+            <form class="donation-form" id="donationForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="donanteNombre">
+                        <i class="fas fa-user"></i>
+                        Nombre completo
+                    </label>
+                    <input type="text" id="donanteNombre" name="donanteNombre" placeholder="Ingresa tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label for="donanteEmail">
+                        <i class="fas fa-envelope"></i>
+                        Correo electrónico
+                    </label>
+                    <input type="email" id="donanteEmail" name="donanteEmail" placeholder="tucorreo@ejemplo.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="monto">
+                        <i class="fas fa-dollar-sign"></i>
+                        Monto a donar
+                    </label>
+                    <div class="amount-options">
+                        <button type="button" class="amount-btn" onclick="setAmount(10)">$10</button>
+                        <button type="button" class="amount-btn" onclick="setAmount(25)">$25</button>
+                        <button type="button" class="amount-btn" onclick="setAmount(50)">$50</button>
+                        <button type="button" class="amount-btn" onclick="setAmount(100)">$100</button>
+                    </div>
+                    <input type="number" id="monto" name="monto" placeholder="O ingresa un monto personalizado" min="1" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="metodoPago">
+                        <i class="fas fa-credit-card"></i>
+                        Método de pago
+                    </label>
+                    <select id="metodoPago" name="metodoPago">
+                        <option value="">Selecciona un método</option>
+                        <option value="visa">Visa</option>
+                        <option value="mastercard">Mastercard</option>
+                        <option value="amex">American Express</option>
+                        <option value="paypal">PayPal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensajeDonacion">
+                        <i class="fas fa-heart"></i>
+                        Mensaje (opcional)
+                    </label>
+                    <textarea id="mensajeDonacion" name="mensajeDonacion" rows="3" placeholder="Deja un mensaje de apoyo..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="anonimo">
+                        Hacer donación anónima
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large" onclick="showDemoMessage()">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    Donar (Demo)
+                </button>
+                
+                <p class="demo-note">
+                    <i class="fas fa-info-circle"></i>
+                    Esta es una versión de demostración. Próximamente habilitaremos pagos reales.
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function setAmount(amount) {
+    document.getElementById('monto').value = amount;
+}
+
+function showDemoMessage() {
+    const form = document.getElementById('donationForm');
+    const nombre = document.getElementById('donanteNombre').value || 'Amigo';
+    const monto = document.getElementById('monto').value;
+    
+    if (monto && monto > 0) {
+        alert(`✨ Gracias ${nombre} por tu donación de $${monto}!\n\nEsta es una funcionalidad de demostración. Próximamente estará disponible el sistema de pagos reales.`);
+    } else {
+        alert('Por favor ingresa un monto para continuar con la demostración.');
+    }
+}
+</script>
+
+<%- include('partials/footer') %>

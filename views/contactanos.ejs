@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<div class="contact-container">
+    <div class="contact-header">
+        <h1>Contáctanos</h1>
+        <p>Estamos aquí para ayudarte. Envíanos tu mensaje y te responderemos a la brevedad.</p>
+    </div>
+
+    <% if (message) { %>
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <%= message %>
+        </div>
+    <% } %>
+
+    <div class="contact-grid">
+        <div class="contact-info">
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Dirección</h3>
+                <p>Caracas, Venezuela</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-phone"></i>
+                <h3>Teléfono</h3>
+                <p>+58 XXX-XXXXXXX</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>info@vivital.com</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3>Horario</h3>
+                <p>Lun - Vie: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+
+        <form action="/contactanos" method="POST" class="contact-form">
+            <div class="form-group">
+                <label for="nombre">
+                    <i class="fas fa-user"></i>
+                    Nombre completo *
+                </label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre">
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Correo electrónico *
+                </label>
+                <input type="email" id="email" name="email" required placeholder="tucorreo@ejemplo.com">
+            </div>
+
+            <div class="form-group full-width">
+                <label for="mensaje">
+                    <i class="fas fa-comment"></i>
+                    Mensaje *
+                </label>
+                <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escribe tu mensaje aquí..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">
+                <i class="fas fa-paper-plane"></i>
+                Enviar Mensaje
+            </button>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

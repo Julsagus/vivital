@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="/images/logo-vivital.png" alt="ViVital Logo" class="logo-img">
+                    <span class="logo-text"></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Inicio</a></li>
+                    <li><a href="/sobre-nosotros" class="nav-link">Sobre Nosotros</a></li>
+                    <li><a href="/donaciones" class="nav-link">Donaciones</a></li>
+                    <li><a href="/contactanos" class="nav-link">Contáctanos</a></li>
+                    <% if (user) { %>
+                        <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                        <li><a href="/logout" class="nav-link btn-logout">Cerrar Sesión</a></li>
+                    <% } else { %>
+                        <li><a href="/login" class="nav-link btn-login">Iniciar Sesión</a></li>
+                        <li><a href="/registro" class="nav-link btn-registro">Registrarse</a></li>
+                    <% } %>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>

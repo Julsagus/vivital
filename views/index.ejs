@@ -1,59 +1,1170 @@
-<%- include('partials/header') %>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seele Flower - Arte en Origami</title>
+    
+    <!-- Tipografías elegantes coordinadas con el logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
-<div class="hero-section">
-    <div class="hero-content">
-        <h1>Bienvenido a ViVital</h1>
-        <p>Gestiona tu salud de manera inteligente</p>
+    <style>
+
+        /* ==========================================================================
+           PALETA DE COLORES (Basada exactamente en tu logo)
+           ========================================================================== */
+        :root {
+            --verde-fondo: #76886b;       /* Verde musgo del fondo del logo */
+            --verde-claro: #a3b899;       /* Verde más claro del papel arrugado */
+            --blanco-hueso: #f4f6f0;      /* Blanco suave para textos y contrastes */
+            --dorado: #d4af37;            /* Dorado metálico para detalles importantes */
+            --dorado-oscuro: #aa8c2c;     /* Dorado para textos legibles */
+        }
+
+        /* Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--verde-fondo);
+            color: var(--blanco-hueso);
+            line-height: 1.6;
+        }
+
+        /* Encabezado y Logo */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: rgba(118, 136, 107, 0.9); /* Efecto sutil */
+        }
+
+        .logo-txt {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            color: var(--blanco-hueso);
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 6px;
+            color: var(--dorado);
+            text-transform: uppercase;
+        }
+
+        /* Sección del Poema de Bienvenida */
+        .bienvenida {
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--dorado);
+            border-bottom: 1px solid var(--dorado);
+        }
+
+        .poema {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--blanco-hueso);
+            white-space: pre-line; /* Mantiene los saltos de línea del poema */
+        }
+
+        /* Contenedor Principal del Catálogo */
+        .catalogo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .titulo-seccion {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 2rem;
+            color: var(--dorado);
+            margin-bottom: 40px;
+        }
+
+        /* Cuadrícula de Productos */
+        .grid-flores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        /* Tarjeta de cada Flor */
+        .tarjeta-flor {
+            background-color: var(--verde-claro);
+            border-radius: 4px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            color: #2f3e26; /* Texto oscuro interno para mejor lectura */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .imagen-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: var(--blanco-hueso);
+            border: 2px dashed var(--verde-fondo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #76886b;
+            margin-bottom: 20px;
+            object-fit: cover; /* Para cuando pongas tus fotos reales */
+        }
+
+        .nombre-flor {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--verde-fondo);
+            margin-bottom: 10px;
+        }
+
+        .descripcion-flor {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: #3f4e36;
+        }
+
+        /* Opciones de Configuración (Selectores) */
+        .configuracion {
+            background-color: rgba(244, 246, 240, 0.6);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .control-grupo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .control-grupo:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        select, input[type="number"] {
+            padding: 6px 10px;
+            border: 1px solid var(--verde-fondo);
+            background-color: var(--blanco-hueso);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            color: #2f3e26;
+            outline: none;
+        }
+
+        /* Botón Añadir/Pedir */
+        .btn-pedido {
+            background-color: var(--verde-fondo);
+            color: var(--blanco-hueso);
+            border: 1px solid var(--dorado);
+            padding: 12px;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pedido:hover {
+            background-color: var(--dorado-oscuro);
+            color: var(--blanco-hueso);
+        }
+
+        /* Pie de Página / Contacto */
+        footer {
+            background-color: #2f3e26; /* Un tono más oscuro para cerrar la página */
+            color: var(--blanco-hueso);
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+            border-top: 3px solid var(--dorado);
+        }
+
+        .contacto-titulo {
+            font-family: 'Playfair Display', serif;
+            color: var(--dorado);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contacto-info {
+            max-width: 400px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        .contacto-info p {
+            margin-bottom: 10px;
+        }
+
+        .contacto-info a {
+            color: var(--dorado);
+            text-decoration: none;
+        }
+
+        .contacto-info a:hover {
+            text-decoration: underline;
+        }
+
+        .derechos {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* Estilos de la Pantalla de Presentación */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--verde-fondo);
+            color: var(--blanco-hueso);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .pantalla-presentacion {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            background: radial-gradient(circle, rgba(163,184,153,0.15) 0%, rgba(118,136,107,1) 80%);
+        }
+
+        /* Contenedor del Logo Principal */
+        .logo-principal-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo-imagen {
+            max-width: 350px;
+            width: 100%;
+            height: auto;
+            border-radius: 50%; /* Si deseas que se encuadre de forma artística */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--dorado);
+            transition: transform 0.5s ease;
+        }
+
+        .logo-imagen:hover {
+            transform: scale(1.03);
+        }
+
+        /* Textos de Presentación Poética */
+        .narrativa-seccion {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .titulo-bienvenida {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--blanco-hueso);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo-marca {
+            font-size: 1rem;
+            letter-spacing: 6px;
+            color: var(--dorado);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .bloque-texto {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .resaltado-poetico {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--blanco-hueso);
+            line-height: 1.8;
+            margin: 35px 0;
+            padding: 10px 0;
+            border-left: 3px solid var(--dorado);
+            border-right: 3px solid var(--dorado);
+        }
+
+        /* Botón de Entrada Elegante */
+        .btn-entrar {
+            background-color: transparent;
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-entrar:hover {
+            background-color: var(--dorado);
+            color: #2f3e26;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Ocultar el catálogo inicialmente */
+        .seccion-catalogo-oculta {
+            display: none;
+        }
+
+        /* Clase de transición */
+        .fade-in {
+            animation: fadeInAnim 1s ease forwards;
+        }
+
+        @keyframes fadeInAnim {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos de la Pantalla de Presentación */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--verde-fondo);
+            color: var(--blanco-hueso);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .pantalla-presentacion {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            background: radial-gradient(circle, rgba(163,184,153,0.15) 0%, rgba(118,136,107,1) 80%);
+        }
+
+        /* Contenedor del Logo Principal */
+        .logo-principal-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo-imagen {
+            max-width: 350px;
+            width: 100%;
+            height: auto;
+            border-radius: 50%; /* Si deseas que se encuadre de forma artística */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--dorado);
+            transition: transform 0.5s ease;
+        }
+
+        .logo-imagen:hover {
+            transform: scale(1.03);
+        }
+
+        /* Textos de Presentación Poética */
+        .narrativa-seccion {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .titulo-bienvenida {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--blanco-hueso);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo-marca {
+            font-size: 1rem;
+            letter-spacing: 6px;
+            color: var(--dorado);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .bloque-texto {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .resaltado-poetico {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--blanco-hueso);
+            line-height: 1.8;
+            margin: 35px 0;
+            padding: 10px 0;
+            border-left: 3px solid var(--dorado);
+            border-right: 3px solid var(--dorado);
+        }
+
+        /* Botón de Entrada Elegante */
+        .btn-entrar {
+            background-color: transparent;
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-entrar:hover {
+            background-color: var(--dorado);
+            color: #2f3e26;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Ocultar el catálogo inicialmente */
+        .seccion-catalogo-oculta {
+            display: none;
+        }
+
+        /* Clase de transición */
+        .fade-in {
+            animation: fadeInAnim 1s ease forwards;
+        }
+
+        @keyframes fadeInAnim {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+
+        /* Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--verde-fondo);
+            color: var(--blanco-hueso);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Estilos de Animación de Transición */
+        .fade-in {
+            animation: fadeInAnim 0.8s ease forwards;
+        }
+
+        @keyframes fadeInAnim {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Clases para ocultar/mostrar pantallas */
+        .pantalla-oculta {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           PÁGINA 1: ESTILOS DE LA PRESENTACIÓN POÉTICA
+           ========================================================================== */
+        .pantalla-presentacion {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            background: radial-gradient(circle, rgba(163,184,153,0.15) 0%, rgba(118,136,107,1) 80%);
+        }
+
+        .logo-principal-container {
+            margin-bottom: 40px;
+        }
+
+        .logo-imagen {
+            max-width: 350px;
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--dorado);
+            transition: transform 0.5s ease;
+        }
+
+        .logo-imagen:hover { transform: scale(1.03); }
+
+        .narrativa-seccion {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .titulo-bienvenida, .logo-txt {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--blanco-hueso);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo-marca, .subtitulo {
+            font-size: 1rem;
+            letter-spacing: 6px;
+            color: var(--dorado);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .bloque-texto {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .resaltado-poetico {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--blanco-hueso);
+            line-height: 1.8;
+            margin: 35px 0;
+            padding: 10px 0;
+            border-left: 3px solid var(--dorado);
+            border-right: 3px solid var(--dorado);
+        }
+
+        .btn-navegacion {
+            background-color: transparent;
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            margin-top: 20px;
+        }
+
+        .btn-navegacion:hover {
+            background-color: var(--dorado);
+            color: #2f3e26;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           PÁGINA 2: ESTILOS DEL CATÁLOGO DE MUESTRAS
+           ========================================================================== */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .bienvenida-catalogo {
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid var(--dorado);
+            border-bottom: 1px solid var(--dorado);
+        }
+
+        .poema {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .catalogo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .titulo-seccion {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 2rem;
+            color: var(--dorado);
+            margin-bottom: 40px;
+        }
+
+        .grid-flores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .tarjeta-flor {
+            background-color: var(--verde-claro);
+            border-radius: 4px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            color: #2f3e26;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .imagen-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: var(--blanco-hueso);
+            border: 2px dashed var(--verde-fondo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #76886b;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .nombre-flor {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--verde-fondo);
+            margin-bottom: 10px;
+        }
+
+        .descripcion-flor {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: #3f4e36;
+        }
+
+        .configuracion {
+            background-color: rgba(244, 246, 240, 0.6);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .control-grupo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        select, input[type="number"] {
+            padding: 6px 10px;
+            border: 1px solid var(--verde-fondo);
+            background-color: var(--blanco-hueso);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .btn-pedido {
+            background-color: var(--verde-fondo);
+            color: var(--blanco-hueso);
+            border: 1px solid var(--dorado);
+            padding: 12px;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pedido:hover {
+            background-color: var(--dorado-oscuro);
+        }
+
+        /* Container del botón flotante/final de ir al contacto */
+        .seccion-pasar-contacto {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        /* ==========================================================================
+           PÁGINA 3: ESTILOS DE LA PÁGINA DE CONTACTO Y REDES SOCIALES
+           ========================================================================== */
+        .pantalla-contacto {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .contenedor-redes {
+            background-color: var(--verde-claro);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 550px;
+            width: 100%;
+            color: #2f3e26;
+            margin-top: 30px;
+        }
+
+        .contacto-titulo-principal {
+            font-family: 'Playfair Display', serif;
+            color: var(--blanco-hueso);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .contacto-subtitulo {
+            color: var(--dorado);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Botones de Redes Sociales */
+        .btn-red-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            color: var(--blanco-hueso);
+        }
+
+        /* Estilo específico para simular cada red */
+        .btn-whatsapp {
+            background-color: #25D366; /* Color corporativo WhatsApp */
+            border: 1px solid #1ebd59;
+        }
+        .btn-whatsapp:hover { background-color: #1ebd59; transform: translateY(-2px); }
+
+        .btn-instagram {
+            background-color: #E1306C; /* Color corporativo Instagram */
+            border: 1px solid #c12256;
+        }
+        .btn-instagram:hover { background-color: #c12256; transform: translateY(-2px); }
+
+        .btn-facebook {
+            background-color: #1877F2; /* Color corporativo Facebook */
+            border: 1px solid #1159b7;
+        }
+        .btn-facebook:hover { background-color: #1159b7; transform: translateY(-2px); }
+
+        .btn-generica {
+            background-color: var(--verde-fondo);
+            border: 1px solid var(--dorado);
+        }
+        .btn-generica:hover { background-color: var(--dorado-oscuro); transform: translateY(-2px); }
+
+        .btn-volver {
+            background-color: transparent;
+            color: #2f3e26;
+            border: 1px solid #2f3e26;
+            margin-top: 25px;
+            padding: 10px 20px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .btn-volver:hover { background-color: #2f3e26; color: var(--blanco-hueso); }
+
+        .derechos {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            color: var(--blanco-hueso);
+        }
+    
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       PÁGINA 1: PRESENTACIÓN Y FILOSOFÍA DE MARCA
+       ========================================================================== -->
+    <section id="vista-presentacion" class="pantalla-presentacion">
         
-        <% if (!user) { %>
-        <div class="auth-options">
-            <div class="auth-card">
-                <i class="fas fa-user-plus"></i>
-                <h2>¿Eres nuevo?</h2>
-                <p>Regístrate y comienza a gestionar tu salud</p>
-                <a href="/registro" class="btn btn-primary">Registrarse</a>
-            </div>
-            <div class="auth-card">
-                <i class="fas fa-sign-in-alt"></i>
-                <h2>¿Ya tienes cuenta?</h2>
-                <p>Inicia sesión para acceder a tu panel</p>
-                <a href="/login" class="btn btn-secondary">Iniciar Sesión</a>
-            </div>
+        <div class="logo-principal-container">
+            <!-- MODIFICAR AQUÍ: Cambia 'tu-logo.png' por el nombre exacto de la imagen de tu logo final (ej. watermarked_img_17880169172948292551.png) -->
+            <img src="tu-logo.png" alt="Seele Flower Logo" class="logo-imagen">
         </div>
-        <% } else { %>
-        <div class="welcome-back">
-            <i class="fas fa-smile"></i>
-            <h2>¡Bienvenido de nuevo, <%= user.nombreCompleto %>!</h2>
-            <a href="/dashboard" class="btn btn-primary">Ir a mi Dashboard</a>
-        </div>
-        <% } %>
-    </div>
-</div>
 
-<div class="features-section">
-    <h2>¿Qué ofrecemos?</h2>
-    <div class="features-grid">
-        <div class="feature">
-            <i class="fas fa-pills"></i>
-            <h3>Registro de Medicamentos</h3>
-            <p>Controla tus tratamientos y recibe recordatorios</p>
-        </div>
-        <div class="feature">
-            <i class="fas fa-map-marker-alt"></i>
-            <h3>Localización de Farmacias</h3>
-            <p>Encuentra medicamentos cerca de ti</p>
-        </div>
-        <div class="feature">
-            <i class="fas fa-credit-card"></i>
-            <h3>Créditos y Saldo</h3>
-            <p>Gestiona tus compras de forma segura</p>
-        </div>
-        <div class="feature">
-            <i class="fas fa-file-medical"></i>
-            <h3>Historial Médico</h3>
-            <p>Toda tu información en un solo lugar</p>
-        </div>
-    </div>
-</div>
+        <div class="narrativa-seccion">
+            <h1 class="titulo-bienvenida">seele flower</h1>
+            <p class="subtitulo-marca">El Alma de las Flores de Papel</p>
 
-<%- include('partials/footer') %>
+            <!-- Concepto Histórico Corto -->
+            <p class="bloque-texto">
+                Nacido en Oriente hace siglos como un ritual sagrado de paciencia y devoción, el <strong>Origami</strong> es mucho más que el acto de doblar papel; es la antigua danza de transformar lo efímero en eterno, donde cada pliegue guarda un fragmento de historia y respeto por la naturaleza.
+            </p>
+
+            <!-- Relato Personal Poético -->
+            <p class="resaltado-poetico">
+                "Desde que mis manos eran pequeñas, encontré un refugio silencioso en las aristas del papel. <br>
+                Allí donde la mayoría descubre la premura o el estrés del mundo, yo hallé un santuario de absoluta calma. <br>
+                Doblar es, para mí, pausar el tiempo; un suspiro tranquilo que transforma el caos en una flor que nunca marchita."
+            </p>
+
+            <button class="btn-entrar" onclick="irAlCatalogo()">Explorar Catálogo</button>
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================================
+       PÁGINA 2: CONTINUACIÓN DE TU CÓDIGO ANTERIOR (CATÁLOGO)
+       ========================================================================== 
+       INSTRUCCIONES: A partir de aquí, envuelve tu catálogo anterior dentro de este 
+       contenedor <div id="vista-catalogo"> para que la interactividad funcione perfectamente.
+    -->
+    
+    <div id="vista-catalogo" class="seccion-catalogo-oculta">
+        
+        <!-- Pega AQUÍ todo lo que estaba dentro del <body> de tu primer código:
+             Desde tu <header> hasta tu <footer> inclusive. -->
+
+        <header>
+        <h1 class="logo-txt">seele flower</h1>
+        <p class="subtitulo">Flores de Origami</p>
+    </header>
+
+    <section class="bienvenida">
+        <p class="poema">
+            "Un trozo de papel, un simple lienzo frío,
+            se pliega ante las manos llenas de paciencia.
+            Nace desde el silencio un sutil suspiro,
+            una flor eterna que desafía la existencia."
+        </p>
+    </section>
+
+    <main class="catalogo-container">
+        <h2 class="titulo-seccion">Nuestras Creaciones</h2>
+
+        <div class="grid-flores">
+
+            <div class="tarjeta-flor">
+                <div>
+                    <img class="imagen-placeholder" src="ruta-de-tu-imagen1.jpg" alt="Flor de Loto Origami" placeholder="[Espacio para foto de Flor de Loto]">
+                    
+                    <h3 class="nombre-flor">Flor de Loto</h3>
+                    <p class="descripcion-flor">Símbolo de pureza y elegancia espiritual. Elaborada con pliegues perfectos y simétricos.</p>
+                </div>
+
+                <div>
+                    <div class="configuracion">
+                        <div class="control-grupo">
+                            <label for="color-loto">Color:</label>
+                            <select id="color-loto">
+                                <option value="Blanco Original">Blanco Hueso (Original)</option>
+                                <option value="Verde Pastel">Verde Pastel</option>
+                                <option value="Dorado Metálico">Dorado Metálico</option>
+                                <option value="Rosa Suave">Rosa Suave</option>
+                                <option value="Azul Cielo">Azul Cielo</option>
+                            </select>
+                        </div>
+                        <div class="control-grupo">
+                            <label for="cant-loto">Cantidad:</label>
+                            <input type="number" id="cant-loto" value="1" min="1" max="99">
+                        </div>
+                    </div>
+                    <button class="btn-pedido" onclick="procesarPedido('Flor de Loto', 'color-loto', 'cant-loto')">Seleccionar</button>
+                </div>
+            </div>
+
+            <div class="tarjeta-flor">
+                <div>
+                    <img class="imagen-placeholder" src="ruta-de-tu-imagen2.jpg" alt="Rosa Origami" placeholder="[Espacio para foto de Rosa]">
+                    
+                    <h3 class="nombre-flor">Rosa Eterna</h3>
+                    <p class="descripcion-flor">Un clásico romántico con capas detalladas que simulan los pétalos naturales de una rosa real.</p>
+                </div>
+
+                <div>
+                    <div class="configuracion">
+                        <div class="control-grupo">
+                            <label for="color-rosa">Color:</label>
+                            <select id="color-rosa">
+                                <option value="Blanco Original">Blanco Hueso (Original)</option>
+                                <option value="Verde Pastel">Verde Pastel</option>
+                                <option value="Dorado Metálico">Dorado Metálico</option>
+                                <option value="Rojo Carmesí">Rojo Carmesí</option>
+                                <option value="Amarillo Pastel">Amarillo Pastel</option>
+                            </select>
+                        </div>
+                        <div class="control-grupo">
+                            <label for="cant-rosa">Cantidad:</label>
+                            <input type="number" id="cant-rosa" value="1" min="1" max="99">
+                        </div>
+                    </div>
+                    <button class="btn-pedido" onclick="procesarPedido('Rosa Eterna', 'color-rosa', 'cant-rosa')">Seleccionar</button>
+                </div>
+            </div>
+
+            <div class="tarjeta-flor">
+                <div>
+                    <img class="imagen-placeholder" src="ruta-de-tu-imagen3.jpg" alt="Lirio Origami" placeholder="[Espacio para foto de Lirio]">
+                    
+                    <h3 class="nombre-flor">Lirio Silvestre</h3>
+                    <p class="descripcion-flor">Líneas estilizadas y puntas finas que otorgan una presencia moderna y minimalista a cualquier espacio.</p>
+                </div>
+
+                <div>
+                    <div class="configuracion">
+                        <div class="control-grupo">
+                            <label for="color-lirio">Color:</label>
+                            <select id="color-lirio">
+                                <option value="Blanco Original">Blanco Hueso (Original)</option>
+                                <option value="Verde Pastel">Verde Pastel</option>
+                                <option value="Dorado Metálico">Dorado Metálico</option>
+                                <option value="Violeta Claro">Violeta Claro</option>
+                            </select>
+                        </div>
+                        <div class="control-grupo">
+                            <label for="cant-lirio">Cantidad:</label>
+                            <input type="number" id="cant-lirio" value="1" min="1" max="99">
+                        </div>
+                    </div>
+                    <button class="btn-pedido" onclick="procesarPedido('Lirio Silvestre', 'color-lirio', 'cant-lirio')">Seleccionar</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+   PÁGINA 3: PANTALLA EXCLUSIVA DE CONTACTO Y PEDIDOS DIRECTOS
+   ========================================================================== -->
+<section id="pantalla-3" class="pantalla-contacto seccion-catalogo-oculta">
+    <h1 class="contacto-titulo-principal">¡Tu diseño está listo!</h1>
+    <p class="contacto-subtitulo">Elige tu red social preferida para enviarnos tu configuración de flores</p>
+
+    <div class="contenedor-redes">
+        
+        <!-- ==================================================================
+             ZONA MODIFICABLE: BOTONES DE TUS REDES SOCIALES
+             ================================================================== -->
+
+        <!-- 1. BOTÓN WHATSAPP AUTOMATIZADO -->
+        <!-- NOTA: No le pongas un enlace "href" aquí. El código JavaScript se encargará 
+             de armar el mensaje con las flores elegidas y ponérselo a este botón automáticamente
+             gracias al id="btn-whatsapp-dinamico". -->
+        <a id="btn-whatsapp-dinamico" 
+           class="btn-red-social btn-whatsapp" 
+           target="_blank">
+           Enviar mi pedido por WhatsApp
+        </a>
+
+        <!-- 2. BOTÓN INSTAGRAM -->
+        <!-- MODIFICAR AQUÍ: Cambia 'tu_usuario_instagram' por el nombre de tu cuenta cuando la crees -->
+        <a href="https://instagram.com/tu_usuario_instagram" 
+           class="btn-red-social btn-instagram" 
+           target="_blank">
+           Mensaje por Instagram
+        </a>
+
+        <!-- 3. BOTÓN DE OTRA RED POPULAR (Ej. TikTok o Facebook) -->
+        <!-- MODIFICAR AQUÍ: Si prefieres TikTok, cambia 'Página de Facebook' por 'TikTok' y pon tu enlace en href -->
+        <a href="https://facebook.com/tu_pagina" 
+           class="btn-red-social btn-facebook" 
+           target="_blank">
+           Página de Facebook
+        </a>
+
+        <!-- 4. BOTÓN DE CORREO ELECTRÓNICO empresarial -->
+        <!-- MODIFICAR AQUÍ: Cambia 'contacto@seeleflower.com' por tu correo real -->
+        <a href="mailto:contacto@seeleflower.com" 
+           class="btn-red-social btn-generica">
+           Enviar por Correo Electrónico
+        </a>
+
+        <!-- ================================================================== -->
+
+        <!-- Botón para regresar al catálogo por si el usuario quiere cambiar cantidades o colores -->
+        <button class="btn-volver" onclick="cambiarPantalla('pantalla-3', 'vista-catalogo')">← Volver al Catálogo</button>
+    </div>
+
+    <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.6; color: var(--blanco-hueso);">&copy; 2026 Seele Flower. Diseños eternos hechos a mano.</p>
+</section>
+
+    <footer>
+        <h3 class="contacto-titulo">Contacto & Pedidos</h3>
+        <div class="contacto-info">
+            <p><strong>Instagram:</strong> <a href="https://instagram.com/tu_usuario" target="_blank">@seele.flower</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/tu_numero" target="_blank">+58 4XX XXXXXXX</a></p>
+            <p><strong>Correo electrónico:</strong> contacto@seeleflower.com</p>
+            <p><strong>Ubicación:</strong> Valencia, Venezuela</p>
+        </div>
+        <p class="derechos">&copy; 2026 Seele Flower. Todos los derechos reservados.</p>
+    </footer>
+    </div>
+
+
+    <!-- ==========================================================================
+       CONTROL DE CONTROLADOR (JAVASCRIPT DE TRANSICIÓN)
+       ========================================================================== -->
+    <script>
+        function irAlCatalogo() {
+            // Oculta suavemente la presentación
+            document.getElementById('vista-presentacion').style.display = 'none';
+            
+            // Muestra el catálogo integrado
+            const catalogo = document.getElementById('vista-catalogo');
+            catalogo.classList.remove('seccion-catalogo-oculta');
+            catalogo.classList.add('fade-in');
+            
+            // Desplaza la pantalla automáticamente al inicio del catálogo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Mantén aquí también la función de procesamiento de pedidos que teníamos antes:
+        function procesarPedido(nombreFlor, idColor, idCantidad) {
+            const colorSeleccionado = document.getElementById(idColor).value;
+            const cantidadSeleccionada = document.getElementById(idCantidad).value;
+            alert(`¡Excelente elección!\n\nHas seleccionado:\n- Modelo: ${nombreFlor}\n- Color: ${colorSeleccionado}\n- Cantidad: ${cantidadSeleccionada} unidad(es).\n\nEscríbenos a nuestra sección de contacto abajo para concretar tu pedido.`);
+        }
+        // ==========================================================================
+    // SISTEMA DE NAVEGACIÓN Y CARRITO AUTOMATIZADO PARA WHATSAPP
+    // ==========================================================================
+    
+    // Memoria para guardar temporalmente las flores elegidas por el cliente
+    let carritoPedido = [];
+
+    // Función para cambiar entre las 3 pantallas de la web
+    function cambiarPantalla(pantallaActual, pantallaSiguiente) {
+        document.getElementById(pantallaActual).style.display = 'none';
+        
+        const sig = document.getElementById(pantallaSiguiente);
+        sig.classList.remove('seccion-catalogo-oculta');
+        sig.classList.add('fade-in');
+        
+        // Ajustes de visualización según la pantalla
+        sig.style.display = 'flex'; 
+        if(pantallaSiguiente === 'vista-catalogo') {
+            sig.style.display = 'block';
+        }
+
+        // Si el usuario avanza a la Página 3 (Contacto), preparamos el enlace de WhatsApp
+        if (pantallaSiguiente === 'pantalla-3') {
+            generarEnlaceWhatsApp();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Esta función se activa cuando el cliente presiona "Agregar al Pedido" en cualquier flor
+    function agregarAlPedido(nombreFlor, idColor, idCantidad) {
+        const color = document.getElementById(idColor).value;
+        const cantidad = parseInt(document.getElementById(idCantidad).value);
+        
+        if (isNaN(cantidad) || cantidad < 1) {
+            alert("Por favor, introduce una cantidad válida.");
+            return;
+        }
+
+        // Guardamos la selección en nuestra lista del carrito
+        carritoPedido.push({
+            modelo: nombreFlor,
+            color: color,
+            cantidad: cantidad
+        });
+        
+        alert(`¡Añadido al pedido!\n\n${cantidad}x ${nombreFlor} (${color})\n\nPuedes seguir agregando más modelos o avanzar al botón del final.`);
+    }
+
+    // Esta función lee el carrito, arma el texto poético y arma el link de WhatsApp
+    function generarEnlaceWhatsApp() {
+        // MODIFICAR AQUÍ: Coloca tu número de WhatsApp real con código de país (ej. 584120000000 para Venezuela) sin espacios ni el signo "+"
+        const tuNumeroTelefono = "584120000000"; 
+        
+        let textoMensaje = "¡Hola Seele Flower! 🌸 Vengo de tu catálogo web y me gustaría encargar un pedido personalizado.\n\n";
+        
+        if (carritoPedido.length === 0) {
+            textoMensaje += "Me gustaría consultar la disponibilidad de tus flores de origami.";
+        } else {
+            textoMensaje += "Aquí tienes el detalle de mis flores seleccionadas:\n";
+            
+            // Recorremos el carrito para añadir cada flor línea por línea
+            carritoPedido.forEach((item, index) => {
+                textoMensaje += `✨ *${item.cantidad}x* ${item.modelo} — Color: _${item.color}_\n`;
+            });
+            
+            textoMensaje += "\n¿Me podrías indicar los pasos para concretar el pago y la entrega? ¡Muchas gracias!";
+        }
+
+        // Codificamos el texto para que sea compatible con una URL web legítima
+        const mensajeCodificado = encodeURIComponent(textoMensaje);
+        
+        // Buscamos el botón de WhatsApp en la Página 3 y le inyectamos el enlace dinámico
+        const botonWA = document.getElementById("btn-whatsapp-dinamico");
+        if (botonWA) {
+            botonWA.href = `https://wa.me/${tuNumeroTelefono}?text=${mensajeCodificado}`;
+        }
+    }
+    </script>
+</body>
+</html>
